@@ -1,0 +1,13 @@
+{
+  "info": {"description": "mini vehide damage fixture"},
+  "categories": [
+    {"id": 1, "name": "damage", "supercategory": "part"}
+  ],
+  "images": [
+    {"id": 100, "file_name": "shared.jpg", "width": 1024, "height": 1024}
+  ],
+  "annotations": [
+    {"id": 0, "image_id": 100, "category_id": 1, "bbox": [100, 100, 200, 200], "area": 40000,
+     "iscrowd": 0, "segmentation": [[100, 100, 300, 100, 300, 300]]}
+  ]
+}

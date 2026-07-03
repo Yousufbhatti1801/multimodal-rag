@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "insurance-pipeline"
+version = "0.1.0"
+description = "Multimodal Insurance Claim Verification pipeline — data ingestion and downstream stages."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "Islam360" }]
+keywords = ["insurance", "claim-verification", "multimodal", "computer-vision"]
+# Core is stdlib-only by design. Downstream stages add their own deps.
+dependencies = []
+
+[project.optional-dependencies]
+# Only needed to read image dimensions for the severity ImageFolder dataset
+# (`--read-sizes`). Everything else runs without it.
+images = ["Pillow>=10"]
+dev = [
+    "pytest>=7",
+    "mypy>=1.8",
+    "ruff>=0.4",
+    "Pillow>=10",
+]
+
+[project.scripts]
+insurance-ingest = "insurance_pipeline.ingestion.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insurance_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "real_data: exercises the full on-disk data/ tree (skipped when absent)",
+    "needs_pillow: requires the optional Pillow dependency",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["insurance_pipeline"]
+warn_unused_ignores = true
+warn_redundant_casts = true

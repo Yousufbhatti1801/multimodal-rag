@@ -1,0 +1,12 @@
+{
+  "info": {"description": "mini roboflow fixture"},
+  "licenses": [{"id": 1, "name": "CC BY 4.0"}],
+  "categories": [
+    {"id": 0, "name": "car-damages", "supercategory": "none"},
+    {"id": 4, "name": "Dent", "supercategory": "car-damages"}
+  ],
+  "images": [
+    {"id": 0, "file_name": "rf_t.jpg", "width": 640, "height": 640, "extra": {"name": "src_t.png"}}
+  ],
+  "annotations": []
+}

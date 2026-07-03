@@ -1,0 +1,18 @@
+{
+  "info": {"description": "mini vehide parts fixture"},
+  "categories": [
+    {"id": 1, "name": "headlamp", "supercategory": "part"},
+    {"id": 3, "name": "door", "supercategory": "part"},
+    {"id": 4, "name": "hood", "supercategory": "part"}
+  ],
+  "images": [
+    {"id": 200, "file_name": "shared.jpg", "width": 1024, "height": 1024},
+    {"id": 201, "file_name": "parts_only.jpg", "width": 1024, "height": 1024}
+  ],
+  "annotations": [
+    {"id": 0, "image_id": 200, "category_id": 3, "bbox": [50, 50, 60, 60], "area": 3600,
+     "iscrowd": 0, "segmentation": []},
+    {"id": 1, "image_id": 201, "category_id": 4, "bbox": [10, 10, 20, 20], "area": 400,
+     "iscrowd": 0, "segmentation": []}
+  ]
+}
