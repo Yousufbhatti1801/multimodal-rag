@@ -18,6 +18,10 @@ dependencies = []
 # Only needed to read image dimensions for the severity ImageFolder dataset
 # (`--read-sizes`). Everything else runs without it.
 images = ["Pillow>=10"]
+detection = ["torch>=2.2", "torchvision>=0.17"]
+eval = ["torchmetrics>=1.3", "pycocotools>=2.0"]
+consistency = ["openai>=1.30", "python-dotenv>=1.0", "Pillow>=10", "pydantic>=2"]
+duplicate = ["imagehash>=4.3", "Pillow>=10", "open-clip-torch>=2.24", "torch>=2.2"]
 dev = [
     "pytest>=7",
     "mypy>=1.8",
@@ -27,6 +31,7 @@ dev = [
 
 [project.scripts]
 insurance-ingest = "insurance_pipeline.ingestion.cli:main"
+insurance-claim = "insurance_pipeline.claim.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/insurance_pipeline"]
@@ -36,6 +41,8 @@ testpaths = ["tests"]
 markers = [
     "real_data: exercises the full on-disk data/ tree (skipped when absent)",
     "needs_pillow: requires the optional Pillow dependency",
+    "needs_torch: requires the optional torch/torchvision dependencies",
+    "live_vlm: makes a real VLM API call (skipped unless the API key env is set)",
 ]
 
 [tool.ruff]
@@ -47,3 +54,7 @@ python_version = "3.10"
 packages = ["insurance_pipeline"]
 warn_unused_ignores = true
 warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["torchvision.*", "open_clip.*", "imagehash.*"]
+ignore_missing_imports = true

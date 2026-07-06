@@ -1,0 +1,28 @@
+{
+  "info": {"description": "provenance-split fixture: 3 augmented copies of one source photo"},
+  "licenses": [{"id": 1, "name": "CC BY 4.0"}],
+  "categories": [
+    {"id": 0, "name": "car-damages", "supercategory": "none"},
+    {"id": 4, "name": "Dent", "supercategory": "car-damages"},
+    {"id": 8, "name": "Scratch", "supercategory": "car-damages"}
+  ],
+  "images": [
+    {"id": 0, "file_name": "p1.jpg", "width": 640, "height": 640, "extra": {"name": "photo1.jpeg"}},
+    {"id": 1, "file_name": "p1_aug1.jpg", "width": 640, "height": 640, "extra": {"name": "photo1.jpeg"}},
+    {"id": 2, "file_name": "p1_aug2.jpg", "width": 640, "height": 640, "extra": {"name": "photo1.jpeg"}},
+    {"id": 3, "file_name": "p2.jpg", "width": 640, "height": 640, "extra": {"name": "photo2.jpeg"}},
+    {"id": 4, "file_name": "p3_aug1.jpg", "width": 640, "height": 640, "extra": {"name": "photo3.jpeg"}}
+  ],
+  "annotations": [
+    {"id": 0, "image_id": 0, "category_id": 4, "bbox": [10, 20, 30, 40], "area": 1200,
+     "iscrowd": 0, "segmentation": [[10, 20, 40, 20, 40, 60, 10, 60]]},
+    {"id": 1, "image_id": 1, "category_id": 4, "bbox": [11, 21, 31, 41], "area": 1210,
+     "iscrowd": 0, "segmentation": []},
+    {"id": 2, "image_id": 2, "category_id": 4, "bbox": [9, 19, 29, 39], "area": 1190,
+     "iscrowd": 0, "segmentation": []},
+    {"id": 3, "image_id": 3, "category_id": 8, "bbox": [5, 5, 10, 10], "area": 100,
+     "iscrowd": 0, "segmentation": []},
+    {"id": 4, "image_id": 4, "category_id": 4, "bbox": [0, 0, 50, 50], "area": 2500,
+     "iscrowd": 0, "segmentation": []}
+  ]
+}

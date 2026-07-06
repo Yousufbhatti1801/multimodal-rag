@@ -1,0 +1,58 @@
+{
+  "claim_id": "golden-claim-001",
+  "confidence": 1.0,
+  "consistency": {
+    "agreement_flags": {
+      "damage_type": true
+    },
+    "overall_consistent": true,
+    "rationale": "the scratch is visible on the front-left door"
+  },
+  "evidence_links": [
+    {
+      "bbox_xywh": [
+        10.0,
+        10.0,
+        40.0,
+        40.0
+      ],
+      "image_path": "/Users/aaple/Downloads/multimodal-insurance/tests/fixtures/duplicate_data/original.jpg",
+      "signal": "damage_detected"
+    }
+  ],
+  "fraud_signals": [
+    "damage_detected"
+  ],
+  "per_image": [
+    {
+      "detections": [
+        {
+          "area": null,
+          "bbox_xywh": [
+            10.0,
+            10.0,
+            40.0,
+            40.0
+          ],
+          "category": "Scratch",
+          "category_domain": "damage_type",
+          "has_segmentation": false,
+          "iscrowd": 0
+        }
+      ],
+      "duplicate_hits": [],
+      "image_path": "/Users/aaple/Downloads/multimodal-insurance/tests/fixtures/duplicate_data/original.jpg",
+      "severity_band": null,
+      "tamper_signals": []
+    }
+  ],
+  "policy_version": "v0-placeholder",
+  "precedents": [],
+  "reasons": [
+    "signal raised: damage_detected (+0.30)",
+    "signal raised: consistency_agrees (+0.30)",
+    "score 1.00 clears approve threshold 0.80"
+  ],
+  "recommendation": "approve",
+  "severity_band": null
+}

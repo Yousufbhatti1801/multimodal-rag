@@ -107,6 +107,7 @@ ClaimAssessment
   confidence      : float                   # 0.0–1.0
   reasons         : list[str]               # human-readable; each tied to a named signal
   evidence_links  : list[EvidenceLink]      # image + box references backing each reason
+  precedents      : list[PrecedentHit]      # §4.9 — retrieved historical claims, context only
 
 ImageFinding
   image_path      : str
@@ -129,6 +130,12 @@ EvidenceLink
   image_path      : str
   bbox_xywh       : list[float] | None        # None for whole-image signals
   signal          : str                       # which reason this evidence supports
+
+PrecedentHit                                  # §4.9 — signal/context, never a verdict
+  matched_claim_id : str
+  similarity        : float                    # fused image+text similarity, 0.0-1.0
+  final_decision    : str                      # the past claim's human-decided outcome
+  rationale         : str                      # one-line: why this precedent was retrieved
 ```
 
 Nullability rule of thumb: `None`/`[]` means "unknown / not applicable" and, where it concerns a
@@ -229,6 +236,45 @@ a VLM. Components 3–5 are **signals, not verdicts** — they can only push a c
   `policy_version`, component outputs, timestamp).
 - **Approach:** append-only store; written on every run, including failures.
 
+### 4.9 Precedent Retrieval (Multimodal RAG)
+
+*Added post-v1-draft — not in the original component list; user-requested to ground the
+consistency check and decision layer in retrieved historical precedent.*
+
+- **Purpose / capability:** index historical, adjudicated claims (photos + form text + the human
+  adjuster's final decision) and, at assessment time, retrieve the k most similar past claims as
+  grounding context — not a new SCOPE §3.3 capability, but a cross-cutting enrichment of 4.3 and
+  4.6.
+- **Inputs → outputs:** `ClaimForm.description` + `ClaimPhoto` images → `list[PrecedentHit]`
+  (`matched_claim_id`, fused similarity, the precedent's `final_decision`, a one-line rationale).
+- **Approach & why:** CLIP (ViT-B/32) gives one model a **joint image-text embedding space**, so a
+  claim can be retrieved by its photos *and* by its form description without two separate indexes.
+  Fused similarity = the average of the text-embedding and mean-image-embedding cosine similarities
+  (whichever modalities are present on both sides — no bogus zero when a claim has no photos yet).
+  Reuses the §4.4 embedding infrastructure (same CLIP model, same `sqlite3` persistence pattern).
+  **Signal + context, never a verdict:** precedents are passed to the consistency VLM as background
+  only (the VLM is explicitly instructed to cite this claim's own evidence, never a precedent, for
+  any agreement flag) and contribute a soft signal to the decision layer (§6) — `approve`/`reject`
+  still requires the RoutingPolicy bar regardless of what precedent suggests.
+- **Data contract addition:** `ClaimAssessment.precedents: list[PrecedentHit]` (additive; existing
+  fields unchanged). `PrecedentHit = {matched_claim_id: str, similarity: float, final_decision: str,
+  rationale: str}`.
+- **Human-decision feedback loop (§6 addition):** the precedent store's *only* write path is
+  `insurance-claim precedent record --claim-id X --decision <approved|rejected|review>` — run by
+  the process around the human adjuster after they decide. This is the one place a human decision
+  re-enters the system as data, closing the loop between machine-assisted review and outcomes.
+- **Data:** ⚠️ **no real adjudicated history exists yet** (cold start). Seeded for demos/eval with
+  clearly-flagged **synthetic** precedents derived from `severity_folder` via a simple
+  severity→decision rule (`scripts/seed_precedent_store.py`) — never presented as real adjuster
+  judgment.
+- **Dependencies:** §4.4's embedding model/store pattern; no new dependency.
+- **Risks:** cold start (mitigated by synthetic seeding + a query against an empty store returning
+  `[]` rather than failing the claim — verified by test); precedent bias (retrieved decisions are
+  context only, gated by the policy layer, and a Phase 8 ablation eval measures with-vs-without
+  impact); privacy — the store persists past claim text/photo paths and decisions, so it inherits
+  the §7 access-control/retention constraints; only what retrieval needs is stored (no raw images
+  copied into the store, only embeddings + paths).
+
 ## 5. Orchestration & data flow
 
 A **modular stage interface** (each stage: typed input → typed output, independently runnable and
@@ -280,8 +326,15 @@ raises → the claim is routed to review and the failure is written to the audit
 The recommendation is produced by a **transparent scoring/policy layer**, not a learned black box,
 so an adjuster and a regulator can follow exactly *why* (SCOPE §6). Each component contributes
 **named signals** (e.g. `damage_detected`, `severity=severe`, `consistency.date=mismatch`,
-`tamper=exif_missing`, `duplicate=phash_hit`). The layer combines them into a recommendation +
-confidence and emits a `reason` string per contributing signal.
+`tamper=exif_missing`, `duplicate=phash_hit`, `precedent_support`/`precedent_conflict` — §4.9). The
+layer combines them into a recommendation + confidence and emits a `reason` string per contributing
+signal.
+
+**Human-decision feedback loop (§4.9):** the only place a human adjuster's decision re-enters the
+system as data is `insurance-claim precedent record` — writing the final decision into the
+precedent store after a human has decided. No other component writes to that store from live
+traffic; this keeps the loop one-directional and auditable (a human decision can inform future
+retrieval, but retrieved precedent can never bypass a human decision on the current claim).
 
 **Thresholds are configurable policy, not magic numbers.** A versioned `RoutingPolicy` object holds
 the named thresholds (e.g. minimum detection confidence, consistency-agreement bar, score cutoffs
@@ -342,3 +395,18 @@ bar; every ambiguous path resolves to a human. The system never auto-finalizes a
 | 6 | **Duplicate corpus/index** cold-start | §4.4 | Seed from historical claim images; grow online; owner: data eng. |
 | 7 | **Tamper labels / external model** availability | §4.5 | Research spike to pick a detector; keep advisory until validated; owner: ML research. |
 | 8 | `RoutingPolicy` threshold values | §6, §8.2 | Placeholder defaults in config; **replace only after business/regulatory sign-off**. |
+
+## 10. Errata (post-implementation)
+
+- **§4.3 Cross-Modal Consistency Check — interim provider.** This section names
+  `claude-opus-4-8` as the target VLM. The credential actually available during
+  implementation was an OpenAI API key, so v1 ships
+  `insurance_pipeline.claim.consistency_openai.OpenAIConsistencyClient` (structured
+  outputs via `chat.completions.parse`, same citation-required agreement-flag
+  contract, same prompt) behind the provider-agnostic
+  `insurance_pipeline.claim.consistency.ConsistencyClient` protocol.
+  `insurance_pipeline.claim.consistency_claude.ClaudeConsistencyClient` is a
+  documented stub carrying the original `claude-opus-4-8` target — swapping the
+  live provider is a one-line change in `claim/config.py`'s `_build_consistency`,
+  never a change to the orchestrator, schema, or prompt contract. No other part
+  of this document assumes a specific provider.

@@ -10,3 +10,9 @@ dist/
 data/
 # OS cruft
 .DS_Store
+# secrets
+.env
+# model artifacts & runtime stores (reproduced locally)
+models/
+stores/
+audit_log.jsonl
