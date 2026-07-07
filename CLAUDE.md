@@ -20,6 +20,7 @@ pipeline built on top of it (`src/insurance_pipeline/claim/`).
 # Install (core is stdlib-only; extras add optional capability)
 pip install -e ".[dev,images]"                                   # ingestion only
 pip install -e ".[dev,detection,eval,consistency,duplicate]"     # full claim pipeline
+pip install -e ".[dev,api]"                                      # HTTP API (FastAPI)
 
 # Tests
 pytest -m "not real_data and not needs_torch"   # fast suite, tiny fixtures, no dataset/heavy deps needed
@@ -46,6 +47,9 @@ insurance-claim precedent {record,search,stats,seed}     # precedent-retrieval s
 insurance-claim policy {show,validate} --policy policies/v0-placeholder.json
 insurance-claim audit {tail,show}                        # append-only audit log
 insurance-claim eval end-to-end --limit 50               # precision/recall + triage rate + precedent ablation
+
+# HTTP API (installed with the `api` extra)
+uvicorn insurance_pipeline.claim.api:app --reload         # interactive docs at /docs
 
 # Training / seeding scripts (write to models/ and stores/, both gitignored)
 python scripts/train_detection.py --epochs 5             # Faster R-CNN on roboflow_coco
@@ -156,4 +160,5 @@ Module layout: `schema.py` (data contracts) → `stages.py` (`PerImageStage`/`Pe
 protocols) → `config.py` (registry) → `orchestrator.py` (`assess()`) → `policy.py` (scoring) →
 `audit.py` (JSONL) → `detect.py`/`severity.py`/`consistency*.py`/`duplicate.py`/`tamper.py`/
 `precedent.py` (one per capability) → `data.py` (training-data assembly) → `eval/` (per-capability
-+ end-to-end harnesses) → `cli.py`/`__main__.py` (`insurance-claim`).
++ end-to-end harnesses) → `cli.py`/`__main__.py` (`insurance-claim`) → `api.py` (FastAPI HTTP
+surface — same delegation-only principle as `cli.py`; requires the `api` extra).
