@@ -12,16 +12,20 @@ export function PrecedentsPage() {
   const prefill = (location.state as PrecedentsPrefillState | null) ?? {};
 
   return (
-    <div style={{ display: "grid", gap: 32 }}>
-      <div>
-        <h1>Search precedents</h1>
+    <div className="stack">
+      <div className="page-header">
+        <h1>Precedents</h1>
+        <p>Search adjudicated claims by photo and form text, or record a new decision.</p>
+      </div>
+      <div className="card">
+        <h3>Search precedents</h3>
         <PrecedentSearchForm
           initialClaimId={prefill.claim_id}
           initialFormText={prefill.form_text}
         />
       </div>
-      <div>
-        <h2>Record a decision</h2>
+      <div className="card">
+        <h3>Record a decision</h3>
         <PrecedentRecordForm
           claimId={prefill.claim_id ?? ""}
           formText={prefill.form_text ?? ""}

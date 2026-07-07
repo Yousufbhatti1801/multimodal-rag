@@ -16,11 +16,11 @@ export function EvidenceGallery({ evidenceLinks, fileMap }: EvidenceGalleryProps
   return (
     <div>
       <h3>Evidence</h3>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+      <div className="evidence-grid">
         {evidenceLinks.map((link, i) => {
           const file = resolveFileForImagePath(fileMap, link.image_path);
           return (
-            <div key={i} id={`evidence-${link.signal}`} style={{ maxWidth: 300 }}>
+            <div key={i} id={`evidence-${link.signal}`} className="evidence-item">
               {file ? (
                 <BBoxOverlay
                   src={urlFor(file)}
@@ -28,9 +28,9 @@ export function EvidenceGallery({ evidenceLinks, fileMap }: EvidenceGalleryProps
                   boxes={link.bbox_xywh ? [{ bbox_xywh: link.bbox_xywh, label: link.signal }] : []}
                 />
               ) : (
-                <div style={{ color: "#6b7280" }}>image not available</div>
+                <div className="image-missing">image not available</div>
               )}
-              <p style={{ fontSize: 13 }}>{link.signal}</p>
+              <p className="evidence-caption">{link.signal}</p>
             </div>
           );
         })}

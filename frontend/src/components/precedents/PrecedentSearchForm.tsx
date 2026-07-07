@@ -49,25 +49,41 @@ export function PrecedentSearchForm({
 
   return (
     <div>
-      <form onSubmit={handleSubmit} style={{ display: "grid", gap: 8, maxWidth: 500 }}>
-        <label>
+      <form onSubmit={handleSubmit} className="form-grid">
+        <label className="field">
           Claim ID
-          <input value={claimId} onChange={(e) => setClaimId(e.target.value)} required />
+          <input
+            className="input"
+            value={claimId}
+            onChange={(e) => setClaimId(e.target.value)}
+            required
+          />
         </label>
-        <label>
+        <label className="field">
           Form text
-          <textarea value={formText} onChange={(e) => setFormText(e.target.value)} required />
+          <textarea
+            className="textarea"
+            value={formText}
+            onChange={(e) => setFormText(e.target.value)}
+            required
+          />
         </label>
-        <label>
-          Image paths (comma-separated, optional)
-          <input value={imagePaths} onChange={(e) => setImagePaths(e.target.value)} />
+        <label className="field">
+          Image paths <span className="field-hint">(comma-separated, optional)</span>
+          <input className="input" value={imagePaths} onChange={(e) => setImagePaths(e.target.value)} />
         </label>
-        <label>
+        <label className="field">
           k
-          <input type="number" value={k} onChange={(e) => setK(e.target.value)} />
+          <input
+            className="input"
+            type="number"
+            value={k}
+            onChange={(e) => setK(e.target.value)}
+            style={{ maxWidth: 120 }}
+          />
         </label>
         <ErrorBanner detail={error} />
-        <button type="submit" disabled={!canSearch}>
+        <button type="submit" className="btn btn-primary" disabled={!canSearch}>
           {searching ? "Searching…" : "Search"}
         </button>
       </form>

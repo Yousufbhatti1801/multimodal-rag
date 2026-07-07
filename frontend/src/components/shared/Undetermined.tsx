@@ -8,7 +8,7 @@ interface UndeterminedProps<T> {
 /** Renders the literal word "undetermined" for null; otherwise delegates to children. */
 export function Undetermined<T>({ value, children }: UndeterminedProps<T>) {
   if (value === null) {
-    return <span style={{ color: "#6b7280", fontStyle: "italic" }}>undetermined</span>;
+    return <span className="undetermined">undetermined</span>;
   }
   return <>{children(value)}</>;
 }

@@ -19,72 +19,85 @@ export function ClaimFormFields({ values, onChange }: ClaimFormFieldsProps) {
   }
 
   return (
-    <fieldset style={{ display: "grid", gap: 8 }}>
+    <fieldset className="field-group">
       <legend>Claim details</legend>
 
-      <label>
-        Claim ID
-        <input
-          value={values.claim_id}
-          onChange={(e) => set("claim_id", e.target.value)}
-          required
-        />
-      </label>
+      <div className="form-grid-2">
+        <label className="field">
+          Claim ID
+          <input
+            className="input"
+            value={values.claim_id}
+            onChange={(e) => set("claim_id", e.target.value)}
+            required
+          />
+        </label>
 
-      <label>
-        Policy number
-        <input
-          value={values.policy_number}
-          onChange={(e) => set("policy_number", e.target.value)}
-          required
-        />
-      </label>
+        <label className="field">
+          Policy number
+          <input
+            className="input"
+            value={values.policy_number}
+            onChange={(e) => set("policy_number", e.target.value)}
+            required
+          />
+        </label>
+      </div>
 
-      <label>
-        Incident date
-        <input
-          type="date"
-          value={values.incident_date}
-          onChange={(e) => set("incident_date", e.target.value)}
-          required
-        />
-      </label>
+      <div className="form-grid-2">
+        <label className="field">
+          Incident date
+          <input
+            className="input"
+            type="date"
+            value={values.incident_date}
+            onChange={(e) => set("incident_date", e.target.value)}
+            required
+          />
+        </label>
 
-      <label>
-        Location
-        <input
-          value={values.location}
-          onChange={(e) => set("location", e.target.value)}
-          required
-        />
-      </label>
+        <label className="field">
+          Location
+          <input
+            className="input"
+            value={values.location}
+            onChange={(e) => set("location", e.target.value)}
+            required
+          />
+        </label>
+      </div>
 
-      <label>
+      <label className="field">
         Description
         <textarea
+          className="textarea"
           value={values.description}
           onChange={(e) => set("description", e.target.value)}
           required
         />
       </label>
 
-      <label>
-        Claimed amount (context only, not a valuation)
-        <input
-          type="number"
-          value={values.claimed_amount}
-          onChange={(e) => set("claimed_amount", e.target.value)}
-        />
-      </label>
+      <div className="form-grid-2">
+        <label className="field">
+          Claimed amount <span className="field-hint">(context only, not a valuation)</span>
+          <input
+            className="input"
+            type="number"
+            value={values.claimed_amount}
+            onChange={(e) => set("claimed_amount", e.target.value)}
+          />
+        </label>
 
-      <label>
-        Damage type claimed
-        <input
-          value={values.damage_type_claimed}
-          onChange={(e) => set("damage_type_claimed", e.target.value)}
-          placeholder="e.g. dent"
-        />
-      </label>
+        <label className="field">
+          Damage type claimed
+          <input
+            className="input"
+            value={values.damage_type_claimed}
+            onChange={(e) => set("damage_type_claimed", e.target.value)}
+            placeholder="e.g. dent"
+          />
+        </label>
+      </div>
     </fieldset>
   );
 }

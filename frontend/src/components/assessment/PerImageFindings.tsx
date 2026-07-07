@@ -13,12 +13,11 @@ export function PerImageFindings({ findings, fileMap }: PerImageFindingsProps) {
   const { urlFor } = useObjectUrls();
 
   return (
-    <div>
-      <h3>Per-image findings</h3>
+    <div className="finding-grid">
       {findings.map((finding, i) => {
         const file = resolveFileForImagePath(fileMap, finding.image_path);
         return (
-          <div key={i} style={{ border: "1px solid #374151", borderRadius: 8, padding: 12, marginBottom: 12 }}>
+          <div key={i} className="finding-card">
             {file ? (
               <BBoxOverlay
                 src={urlFor(file)}
@@ -29,18 +28,18 @@ export function PerImageFindings({ findings, fileMap }: PerImageFindingsProps) {
                 }))}
               />
             ) : (
-              <div style={{ color: "#6b7280" }}>image not available</div>
+              <div className="image-missing">image not available</div>
             )}
-            <p>
-              Severity:{" "}
+            <div className="kv-row">
+              <span className="kv-label">Severity</span>
               <Undetermined value={finding.severity_band}>{(v) => v}</Undetermined>
-            </p>
-            <p>
-              Tamper signals (signals, not a verdict):{" "}
-              {finding.tamper_signals.length > 0 ? finding.tamper_signals.join(", ") : "none"}
-            </p>
+            </div>
+            <div className="kv-row">
+              <span className="kv-label">Tamper signals (signals, not a verdict)</span>
+              <span>{finding.tamper_signals.length > 0 ? finding.tamper_signals.join(", ") : "none"}</span>
+            </div>
             {finding.duplicate_hits.length > 0 && (
-              <table>
+              <table className="data-table">
                 <thead>
                   <tr>
                     <th>Matched claim</th>

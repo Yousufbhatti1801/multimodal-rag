@@ -50,12 +50,19 @@ export function SubmitClaimForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "grid", gap: 16, maxWidth: 600 }}>
-      <ClaimFormFields values={values} onChange={setValues} />
-      <PhotoDropzone files={files} onChange={setFiles} />
-      <StagePicker selected={stages} onChange={setStages} />
+    <form onSubmit={handleSubmit} className="stack">
+      <div className="card">
+        <ClaimFormFields values={values} onChange={setValues} />
+      </div>
+      <div className="card">
+        <h3>Photos</h3>
+        <PhotoDropzone files={files} onChange={setFiles} />
+      </div>
+      <div className="card">
+        <StagePicker selected={stages} onChange={setStages} />
+      </div>
       <ErrorBanner detail={error} />
-      <button type="submit" disabled={!canSubmit}>
+      <button type="submit" className="btn btn-primary btn-block" disabled={!canSubmit}>
         {submitting ? "Submitting…" : "Submit claim"}
       </button>
     </form>

@@ -1,10 +1,10 @@
 import type { Recommendation } from "../../api/types";
 
-const STYLES: Record<Recommendation, { bg: string; fg: string }> = {
-  approve: { bg: "#dcfce7", fg: "#166534" },
+const PILL_CLASS: Record<Recommendation, string> = {
+  approve: "pill-approve",
   // Neutral, informational tone — review is not a warning/error state.
-  review: { bg: "#e5e7eb", fg: "#374151" },
-  reject: { bg: "#fee2e2", fg: "#991b1b" },
+  review: "pill-review",
+  reject: "pill-reject",
 };
 
 interface StatusPillProps {
@@ -13,18 +13,9 @@ interface StatusPillProps {
 }
 
 export function StatusPill({ status, children }: StatusPillProps) {
-  const style = STYLES[status];
   return (
-    <span
-      style={{
-        display: "inline-block",
-        background: style.bg,
-        color: style.fg,
-        borderRadius: 6,
-        padding: "4px 10px",
-        fontWeight: 600,
-      }}
-    >
+    <span className={`pill ${PILL_CLASS[status]}`}>
+      <span className="pill-dot" />
       {children}
     </span>
   );

@@ -64,16 +64,9 @@ export function PhotoDropzone({ files, onChange }: PhotoDropzoneProps) {
           addFiles(e.dataTransfer.files);
         }}
         onClick={() => inputRef.current?.click()}
-        style={{
-          border: `2px dashed ${dragOver ? "#2563eb" : "#9ca3af"}`,
-          borderRadius: 8,
-          padding: 20,
-          textAlign: "center",
-          cursor: "pointer",
-          background: dragOver ? "#eff6ff" : undefined,
-        }}
+        className={`dropzone${dragOver ? " drag-over" : ""}`}
       >
-        Drop photos here or click to select
+        Drop photos here, or click to select
         <input
           ref={inputRef}
           type="file"
@@ -85,19 +78,15 @@ export function PhotoDropzone({ files, onChange }: PhotoDropzoneProps) {
       </div>
 
       {files.length > 0 && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+        <div className="photo-grid">
           {files.map((file, i) => (
-            <div key={i} style={{ position: "relative" }}>
-              <img
-                src={previewUrl(file)}
-                alt={file.name}
-                style={{ width: 80, height: 80, objectFit: "cover", borderRadius: 4 }}
-              />
+            <div key={i} className="photo-thumb">
+              <img src={previewUrl(file)} alt={file.name} />
               <button
                 type="button"
+                className="icon-btn"
                 onClick={() => removeFile(i)}
                 aria-label={`Remove ${file.name}`}
-                style={{ position: "absolute", top: -6, right: -6 }}
               >
                 ×
               </button>

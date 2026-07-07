@@ -5,15 +5,19 @@ interface PrecedentHitsListProps {
 }
 
 export function PrecedentHitsList({ hits }: PrecedentHitsListProps) {
-  if (hits.length === 0) return <p style={{ color: "#6b7280" }}>No precedents matched.</p>;
+  if (hits.length === 0) return <p className="muted">No precedents matched.</p>;
 
   return (
-    <ul>
+    <ul className="plain-list" style={{ marginTop: 16 }}>
       {hits.map((hit, i) => (
-        <li key={i}>
-          claim {hit.matched_claim_id} — similarity {hit.similarity.toFixed(2)} — decision:{" "}
-          <em>{hit.final_decision}</em>
-          <div style={{ color: "#6b7280" }}>{hit.rationale}</div>
+        <li key={i} className="precedent-item">
+          <div className="precedent-item-head">
+            <span>
+              claim {hit.matched_claim_id} — similarity {hit.similarity.toFixed(2)}
+            </span>
+            <em>{hit.final_decision}</em>
+          </div>
+          <div className="muted">{hit.rationale}</div>
         </li>
       ))}
     </ul>

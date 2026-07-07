@@ -22,8 +22,8 @@ export function AssessmentResultPage() {
 
   if (!state?.assessment) {
     return (
-      <div>
-        <p>
+      <div className="stack">
+        <p className="muted">
           This assessment's evidence images are no longer available — resubmit the claim to
           view a fresh assessment.
         </p>
@@ -35,27 +35,56 @@ export function AssessmentResultPage() {
   const { assessment, fileMap, formText } = state;
 
   return (
-    <div style={{ display: "grid", gap: 20, maxWidth: 800 }}>
+    <div className="stack">
+      <div className="page-header">
+        <h1>Assessment result</h1>
+      </div>
+
       <RecommendationBanner
         recommendation={assessment.recommendation}
         confidence={assessment.confidence}
         policyVersion={assessment.policy_version}
       />
-      <AuditLinkBadge auditId={assessment.audit_id} />
-      <p>
-        Claim-level severity:{" "}
-        <Undetermined value={assessment.severity_band}>{(v) => v}</Undetermined>
-      </p>
-      <ReasonsList reasons={assessment.reasons} />
-      <ConsistencyPanel consistency={assessment.consistency} />
-      <PerImageFindings findings={assessment.per_image} fileMap={fileMap} />
-      <EvidenceGallery evidenceLinks={assessment.evidence_links} fileMap={fileMap} />
-      <PrecedentsPanel
-        precedents={assessment.precedents}
-        claimId={assessment.claim_id}
-        formText={formText ?? ""}
-      />
-      <div>
+
+      <div className="card">
+        <div className="kv-row">
+          <span className="kv-label">Audit record</span>
+          <AuditLinkBadge auditId={assessment.audit_id} />
+        </div>
+        <div className="kv-row">
+          <span className="kv-label">Claim-level severity</span>
+          <Undetermined value={assessment.severity_band}>{(v) => v}</Undetermined>
+        </div>
+      </div>
+
+      <div className="card">
+        <h3>Reasons</h3>
+        <ReasonsList reasons={assessment.reasons} />
+      </div>
+
+      <div className="card">
+        <ConsistencyPanel consistency={assessment.consistency} />
+      </div>
+
+      <div className="card">
+        <h3>Per-image findings</h3>
+        <PerImageFindings findings={assessment.per_image} fileMap={fileMap} />
+      </div>
+
+      <div className="card">
+        <EvidenceGallery evidenceLinks={assessment.evidence_links} fileMap={fileMap} />
+      </div>
+
+      <div className="card">
+        <h3>Precedents</h3>
+        <PrecedentsPanel
+          precedents={assessment.precedents}
+          claimId={assessment.claim_id}
+          formText={formText ?? ""}
+        />
+      </div>
+
+      <div className="card">
         <h3>Adjuster decision</h3>
         <PrecedentRecordForm
           claimId={assessment.claim_id}

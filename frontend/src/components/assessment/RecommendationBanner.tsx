@@ -7,16 +7,24 @@ interface RecommendationBannerProps {
   policyVersion: string;
 }
 
+const TONE_CLASS: Record<Recommendation, string> = {
+  approve: "tone-approve",
+  review: "tone-review",
+  reject: "tone-reject",
+};
+
 export function RecommendationBanner({
   recommendation,
   confidence,
   policyVersion,
 }: RecommendationBannerProps) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+    <div className={`recommendation-banner ${TONE_CLASS[recommendation]}`}>
       <StatusPill status={recommendation}>Recommended: {recommendation}</StatusPill>
-      <span>confidence: {(confidence * 100).toFixed(0)}%</span>
-      <span style={{ color: "#6b7280" }}>policy {policyVersion}</span>
+      <div className="recommendation-meta">
+        <span>confidence: {(confidence * 100).toFixed(0)}%</span>
+        <span>policy {policyVersion}</span>
+      </div>
     </div>
   );
 }

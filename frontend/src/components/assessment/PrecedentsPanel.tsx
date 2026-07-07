@@ -10,23 +10,28 @@ interface PrecedentsPanelProps {
 export function PrecedentsPanel({ precedents, claimId, formText }: PrecedentsPanelProps) {
   return (
     <div>
-      <h3>Precedents</h3>
       {precedents.length === 0 ? (
-        <p style={{ color: "#6b7280" }}>No precedents matched.</p>
+        <p className="muted">No precedents matched.</p>
       ) : (
-        <ul>
+        <ul className="plain-list">
           {precedents.map((p, i) => (
-            <li key={i}>
-              claim {p.matched_claim_id} — similarity {p.similarity.toFixed(2)} — decision:{" "}
-              <em>{p.final_decision}</em>
-              <div style={{ color: "#6b7280" }}>{p.rationale}</div>
+            <li key={i} className="precedent-item">
+              <div className="precedent-item-head">
+                <span>
+                  claim {p.matched_claim_id} — similarity {p.similarity.toFixed(2)}
+                </span>
+                <em>{p.final_decision}</em>
+              </div>
+              <div className="muted">{p.rationale}</div>
             </li>
           ))}
         </ul>
       )}
-      <Link to="/precedents" state={{ claim_id: claimId, form_text: formText }}>
-        Search more precedents
-      </Link>
+      <p style={{ marginTop: 12 }}>
+        <Link to="/precedents" state={{ claim_id: claimId, form_text: formText }}>
+          Search more precedents →
+        </Link>
+      </p>
     </div>
   );
 }

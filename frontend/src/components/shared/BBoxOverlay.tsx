@@ -41,7 +41,13 @@ export function BBoxOverlay({ src, alt, boxes }: BBoxOverlayProps) {
         src={src}
         alt={alt}
         onLoad={onLoad}
-        style={{ display: "block", maxWidth: "100%", height: "auto" }}
+        style={{
+          display: "block",
+          maxWidth: "100%",
+          height: "auto",
+          borderRadius: "var(--radius-sm)",
+          border: "1px solid var(--border)",
+        }}
       />
       {natural &&
         rendered &&
@@ -60,6 +66,7 @@ export function BBoxOverlay({ src, alt, boxes }: BBoxOverlayProps) {
                 border: `2px solid ${box.color ?? "#e11d48"}`,
                 boxSizing: "border-box",
                 pointerEvents: "none",
+                borderRadius: 3,
               }}
             >
               {box.label && (
@@ -71,7 +78,8 @@ export function BBoxOverlay({ src, alt, boxes }: BBoxOverlayProps) {
                     fontSize: 11,
                     background: box.color ?? "#e11d48",
                     color: "#fff",
-                    padding: "1px 4px",
+                    padding: "1px 5px",
+                    borderRadius: 3,
                     whiteSpace: "nowrap",
                   }}
                 >

@@ -14,21 +14,8 @@ export function AuditLinkBadge({ auditId }: AuditLinkBadgeProps) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      title="Copy audit_id"
-      style={{
-        fontFamily: "monospace",
-        fontSize: 12,
-        background: "#e5e7eb",
-        border: "none",
-        borderRadius: 4,
-        padding: "2px 8px",
-        cursor: "pointer",
-      }}
-    >
-      audit_id: {auditId} {copied ? "✓" : "⧉"}
+    <button type="button" onClick={copy} title="Copy audit_id" className="badge">
+      {auditId} {copied ? "✓" : "⧉"}
     </button>
   );
 }

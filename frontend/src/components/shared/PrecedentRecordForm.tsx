@@ -62,50 +62,53 @@ export function PrecedentRecordForm({
   }
 
   if (recorded) {
-    return <p>Decision recorded: {recorded}</p>;
+    return <p>Decision recorded: <strong>{recorded}</strong></p>;
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "grid", gap: 8, maxWidth: 400 }}>
+    <form onSubmit={handleSubmit} className="form-grid">
       {editableClaimContext ? (
         <>
-          <label>
+          <label className="field">
             Claim ID
-            <input value={claimId} onChange={(e) => setClaimId(e.target.value)} required />
+            <input className="input" value={claimId} onChange={(e) => setClaimId(e.target.value)} required />
           </label>
-          <label>
+          <label className="field">
             Form text
-            <textarea value={formText} onChange={(e) => setFormText(e.target.value)} required />
+            <textarea
+              className="textarea"
+              value={formText}
+              onChange={(e) => setFormText(e.target.value)}
+              required
+            />
           </label>
         </>
       ) : (
-        <p style={{ color: "#6b7280" }}>
-          Recording for claim {claimId}
-        </p>
+        <p className="muted">Recording for claim {claimId}</p>
       )}
-      <label>
+      <label className="field">
         Decision
-        <input value={decision} onChange={(e) => setDecision(e.target.value)} required />
+        <input className="input" value={decision} onChange={(e) => setDecision(e.target.value)} required />
       </label>
-      <label>
-        Damage types (comma-separated)
-        <input value={damageTypes} onChange={(e) => setDamageTypes(e.target.value)} />
+      <label className="field">
+        Damage types <span className="field-hint">(comma-separated)</span>
+        <input className="input" value={damageTypes} onChange={(e) => setDamageTypes(e.target.value)} />
       </label>
-      <label>
+      <label className="field">
         Severity band
-        <select value={severityBand} onChange={(e) => setSeverityBand(e.target.value)}>
+        <select className="select" value={severityBand} onChange={(e) => setSeverityBand(e.target.value)}>
           <option value="">unset</option>
           <option value="minor">minor</option>
           <option value="moderate">moderate</option>
           <option value="severe">severe</option>
         </select>
       </label>
-      <label>
-        Image paths (comma-separated, optional)
-        <input value={imagePaths} onChange={(e) => setImagePaths(e.target.value)} />
+      <label className="field">
+        Image paths <span className="field-hint">(comma-separated, optional)</span>
+        <input className="input" value={imagePaths} onChange={(e) => setImagePaths(e.target.value)} />
       </label>
       <ErrorBanner detail={error} />
-      <button type="submit" disabled={submitting || !canSubmit}>
+      <button type="submit" className="btn btn-primary" disabled={submitting || !canSubmit}>
         {submitting ? "Recording…" : "Record decision"}
       </button>
     </form>

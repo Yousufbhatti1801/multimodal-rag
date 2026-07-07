@@ -30,13 +30,14 @@ export function StagePicker({ selected, onChange }: StagePickerProps) {
   }
 
   return (
-    <fieldset>
+    <fieldset className="field-group">
       <legend>Stages (leave all unchecked to run every available stage)</legend>
       {Object.entries(stages).map(([key, spec]) => (
         <label
           key={key}
           title={spec.available ? undefined : "unavailable — dependency/checkpoint not installed"}
-          style={{ display: "block", opacity: spec.available ? 1 : 0.5 }}
+          className="checkbox-row"
+          style={{ opacity: spec.available ? 1 : 0.5 }}
         >
           <input
             type="checkbox"
@@ -44,7 +45,8 @@ export function StagePicker({ selected, onChange }: StagePickerProps) {
             checked={selected.includes(key)}
             onChange={() => toggle(key)}
           />
-          {key} ({spec.kind}){!spec.available && " — unavailable"}
+          {key} <span className="muted">({spec.kind})</span>
+          {!spec.available && <span className="muted"> — unavailable</span>}
         </label>
       ))}
     </fieldset>
